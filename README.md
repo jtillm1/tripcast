@@ -4,7 +4,7 @@
 
 **Target users:** students and other travelers who want one place to keep track of upcoming trips and know what to pack.
 
-**Live app:** https://YOUR-APP-NAME.onrender.com ← _replace with your Render URL_
+**Live app:**(https://tripcast-f2tz.onrender.com)
 
 > The app runs on Render's free tier, which sleeps after 15 minutes without traffic. The first visit can take about a minute to wake it up.
 
@@ -132,18 +132,6 @@ The full schema is in [`server/db/schema.sql`](server/db/schema.sql). The server
    Open http://localhost:5173. Vite forwards `/api` requests to Express, so no CORS setup is needed.
 
    _Production-style alternative:_ `npm run build && npm start`, then open http://localhost:4000. Express serves the built React app.
-
-## Deploy to Render
-
-1. Push this repo to GitHub.
-2. In the [Render dashboard](https://dashboard.render.com): **New + → Blueprint**, connect the repo, and click **Apply**. `render.yaml` creates:
-   - a free **PostgreSQL** database (`tripcast-db`)
-   - a free **web service** that runs `npm run build` then `npm start`, with `DATABASE_URL` linked to the database and a generated `JWT_SECRET`
-3. Wait for the deploy to finish, open the `.onrender.com` URL, and put it at the top of this README.
-
-**Manual setup instead of a Blueprint:** create a PostgreSQL instance, then a Web Service with build command `npm run build`, start command `npm start`, and environment variables `NODE_ENV=production`, `DATABASE_URL` (the database's **Internal** URL) and `JWT_SECRET`. If you use the **External** database URL instead, also set `DB_SSL=true`.
-
----
 
 ## Reflection
 
