@@ -1,0 +1,74 @@
+### TripCast API requests: open in VS Code with the "REST Client" extension
+### and click "Send Request" above each one. Change @host to your Render URL
+### to demo the live API. Cookies are kept between requests automatically.
+
+@host = http://localhost:4000
+
+### Health check
+GET {{host}}/api/health
+
+### Register (POST)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "username": "demo", "password": "secret123" }
+
+### Log in (POST): sets the httpOnly auth cookie
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "demo", "password": "secret123" }
+
+### Who am I? (GET)
+GET {{host}}/api/auth/me
+
+### CREATE a trip (POST): geocodes the city with Open-Meteo
+POST {{host}}/api/trips
+Content-Type: application/json
+
+{
+  "title": "Winter break",
+  "city": "Charleston",
+  "start_date": "2026-12-19",
+  "end_date": "2026-12-23",
+  "notes": "Visit the market, walk the Battery"
+}
+
+### READ all trips (GET)
+GET {{host}}/api/trips
+
+### READ one trip (GET)
+GET {{host}}/api/trips/1
+
+### UPDATE a trip (PUT)
+PUT {{host}}/api/trips/1
+Content-Type: application/json
+
+{
+  "title": "Winter break (extended)",
+  "city": "Charleston",
+  "start_date": "2026-12-19",
+  "end_date": "2026-12-26",
+  "notes": "Added two extra days"
+}
+
+### External API: live forecast for a trip (GET)
+GET {{host}}/api/trips/1/forecast
+
+### DELETE a trip (DELETE): returns 204 No Content
+DELETE {{host}}/api/trips/1
+
+### Error handling: invalid data -> 400 with field details
+POST {{host}}/api/trips
+Content-Type: application/json
+
+{ "title": "", "city": "Charleston", "start_date": "2026-12-20", "end_date": "2026-12-10" }
+
+### Error handling: missing trip -> 404
+GET {{host}}/api/trips/9999
+
+### Log out (POST): clears the cookie
+POST {{host}}/api/auth/logout
+
+### Error handling: not logged in -> 401
+GET {{host}}/api/trips
