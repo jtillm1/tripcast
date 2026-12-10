@@ -1,4 +1,4 @@
-# 🧳 TripCast
+#  TripCast
 
 **TripCast is a trip planner that shows the weather where you're going.** Users sign up, save their upcoming trips (destination, dates and notes), and each trip shows a live day-by-day forecast pulled from the Open-Meteo weather API.
 
