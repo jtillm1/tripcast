@@ -1,5 +1,7 @@
-# Render Blueprint: creates the web service and the PostgreSQL database together.
-# In Render: New + > Blueprint > pick this repo.
+# Render Blueprint: the web service only.
+# The PostgreSQL database is hosted on Neon (neon.tech), not Render.
+# In Render: New + > Blueprint > pick this repo. When prompted,
+# paste your Neon connection string as DATABASE_URL.
 services:
   - type: web
     name: tripcast
@@ -15,13 +17,7 @@ services:
         value: "20"
       - key: JWT_SECRET
         generateValue: true
+      - key: DB_SSL
+        value: "true"
       - key: DATABASE_URL
-        fromDatabase:
-          name: tripcast-db
-          property: connectionString
-
-databases:
-  - name: tripcast-db
-    plan: free
-    databaseName: tripcast
-    user: tripcast
+        sync: false   # entered in the Render dashboard; never commit the Neon URL
