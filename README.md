@@ -4,7 +4,7 @@
 
 **Target users:** students and other travelers who want one place to keep track of upcoming trips and know what to pack.
 
-**Live app:** https://YOUR-APP-NAME.onrender.com ← _replace with your Render URL_
+**Live app:**(https://tripcast-f2tz.onrender.com)
 
 > The app runs on Render's free tier, which sleeps after 15 minutes without traffic. The first visit can take about a minute to wake it up.
 
